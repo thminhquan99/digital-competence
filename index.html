@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điện Việt Nam 2000–2025</title>
+<meta name="claude:search" content="Trang trực quan hóa dữ liệu tĩnh về sản lượng điện Việt Nam theo nguồn từ 2000 đến 2025 và so sánh với các nước ASEAN. Người xem cuộn qua nhiều chương, mỗi chương là một loại biểu đồ (đường, miền chồng, donut, cột nhóm, thanh xếp hạng, bong bóng, heatmap) có tooltip, thanh trượt năm và nút chuyển đơn vị. Phong cách tối giản kiểu trang giới thiệu sản phẩm, nền trắng, chữ lớn, thẻ bo tròn.">
+<meta name="description" content="Điện Việt Nam 2000–2025: 8 dạng biểu đồ tương tác từ bộ dữ liệu năng lượng của Our World in Data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="js/vendor/lenis.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.toggle('js-motion', !matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav class="nav" aria-label="Mục lục">
+  <a class="brand" href="#tong-quan">Điện Việt Nam</a>
+  <div class="links">
+    <a href="#bang-so-lieu">Bảng số liệu</a>
+    <a href="#xu-huong">Xu hướng</a>
+    <a href="#co-cau">Cơ cấu</a>
+    <a href="#ty-trong">Tỷ trọng</a>
+    <a href="#so-sanh">So sánh năm</a>
+    <a href="#asean">ASEAN</a>
+    <a href="#tuong-quan">Tương quan</a>
+    <a href="#nhiet">Heatmap</a>
+    <a href="#carbon">Carbon</a>
+    <a href="#chon-bieu-do">Chọn biểu đồ</a>
+    <a href="#phuong-phap">Phương pháp</a>
+  </div>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="band hero" id="tong-quan">
+  <div class="wrap">
+    <h1 class="reveal">Điện Việt Nam.<br><span class="soft">25 năm, gấp 11,7 lần.</span></h1>
+    <p class="lede reveal">Sản lượng điện tăng từ <b>26,6 TWh</b> năm 2000 lên <b>310,0 TWh</b> năm 2025. Tám biểu đồ dưới đây kể lại câu chuyện đó từ nhiều góc nhìn: xu hướng, cơ cấu nguồn, tỷ trọng và vị trí của Việt Nam trong ASEAN.</p>
+  </div>
+  <div class="hero-fig" id="hero-fig" aria-label="Biểu đồ miền: tổng sản lượng điện Việt Nam 2000–2025, TWh"><svg></svg></div>
+  <div class="kpis reveal" id="kpis"></div>
+  <p class="hero-note">Nguồn: Our World in Data, Energy dataset (Ember, Energy Institute). Số liệu 2025 là số sơ bộ của nguồn [cần xác nhận].</p>
+</section>
+
+<!-- RAW TABLE -->
+<section class="band alt" id="bang-so-lieu">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Bảng số liệu gốc</p>
+      <h2 class="h2">Mọi biểu đồ đều đi ra từ bảng này.</h2>
+      <p class="lede">Trích từ file <b>owid-energy-data.csv</b> (23.377 dòng × 130 cột). 26 năm × 13 chỉ số cho Việt Nam, kèm bảng phụ 10 nước ASEAN. Bấm tiêu đề cột để sắp xếp.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-top">
+        <div>
+          <p class="ctitle">Sản lượng điện Việt Nam theo nguồn, 2000–2025</p>
+          <p class="csub">Đơn vị TWh, trừ khi ghi khác. "Khác" gồm dầu, sinh khối và nguồn tái tạo khác.</p>
+        </div>
+        <div class="controls">
+          <button class="btn" id="copy-csv" type="button">Sao chép CSV</button>
+          <a class="btn" href="data/vietnam_electricity_2000_2025.csv">Mở file CSV</a>
+        </div>
+      </div>
+      <div class="data-table scroll" tabindex="0" data-lenis-prevent><table id="raw-table"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 LINE -->
+<section class="band" id="xu-huong">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Biểu đồ 1 · Đường (Line)</p>
+      <h2 class="h2">Mười hai năm tăng hai chữ số, rồi chậm lại.</h2>
+      <p class="lede">Góc nhìn <b>xu hướng theo thời gian</b>. Rê chuột để xem từng năm, chọn khoảng thời gian, hoặc bật thêm đường nhu cầu điện (sản lượng cộng nhập khẩu ròng).</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-top">
+        <div>
+          <span class="tag">Line</span>
+          <p class="ctitle">Tổng sản lượng điện Việt Nam, 2000–2025</p>
+          <p class="csub">Trục tung: TWh · Trục hoành: năm</p>
+        </div>
+        <div class="controls">
+          <div class="seg" id="line-range" role="group" aria-label="Khoảng thời gian">
+            <button type="button" data-v="2000" aria-pressed="true">2000–2025</button>
+            <button type="button" data-v="2010" aria-pressed="false">2010–2025</button>
+            <button type="button" data-v="2018" aria-pressed="false">2018–2025</button>
+          </div>
+          <button class="chip" type="button" id="line-demand" aria-pressed="false" style="--c:var(--s2)"><i></i>Nhu cầu điện</button>
+        </div>
+      </div>
+      <div class="fig" id="line-fig"><svg></svg></div>
+      <details class="tbl"><summary>Xem bảng số liệu</summary><div class="scroll" id="line-tbl"></div></details>
+    </div>
+    <div class="notes reveal" id="line-notes"></div>
+  </div>
+</section>
+
+<!-- 2 STACKED AREA -->
+<section class="band alt" id="co-cau">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Biểu đồ 2 · Miền chồng (Stacked area)</p>
+      <h2 class="h2">Than gánh phần lớn mức tăng.</h2>
+      <p class="lede">Góc nhìn <b>cơ cấu thay đổi theo thời gian</b>. Đổi giữa TWh và tỷ trọng %, bấm vào chú giải để ẩn hoặc hiện từng nguồn.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-top">
+        <div>
+          <span class="tag">Stacked area</span>
+          <p class="ctitle">Sản lượng điện Việt Nam theo nguồn, 2000–2025</p>
+          <p class="csub" id="area-sub">Trục tung: TWh · Trục hoành: năm</p>
+        </div>
+        <div class="controls">
+          <div class="seg" id="area-unit" role="group" aria-label="Đơn vị">
+            <button type="button" data-v="abs" aria-pressed="true">TWh</button>
+            <button type="button" data-v="pct" aria-pressed="false">Tỷ trọng %</button>
+          </div>
+        </div>
+      </div>
+      <div class="fig tall" id="area-fig"><svg></svg></div>
+      <div class="legend" id="area-legend"></div>
+    </div>
+    <div class="notes reveal" id="area-notes"></div>
+  </div>
+</section>
+
+<!-- 3 DONUT -->
+<section class="band" id="ty-trong">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Biểu đồ 3 · Tròn (Donut)</p>
+      <h2 class="h2">Từ thủy điện là chính sang than là chính.</h2>
+      <p class="lede">Góc nhìn <b>tỷ trọng trong tổng 100%</b> của một năm. Kéo thanh trượt hoặc bấm Phát để xem cơ cấu thay đổi qua 26 năm. Biểu đồ có đúng 6 nhóm, đạt quy tắc không vẽ tròn khi quá 6 nhóm.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-top">
+        <div>
+          <span class="tag">Donut</span>
+          <p class="ctitle" id="donut-title">Tỷ trọng sản lượng điện theo nguồn, năm 2025</p>
+          <p class="csub">Đơn vị: % tổng sản lượng (tổng = 100%)</p>
+        </div>
+        <div class="controls" style="flex:1 1 320px;justify-content:flex-end">
+          <button class="btn primary" type="button" id="donut-play" aria-label="Phát">▶ Phát</button>
+          <label class="slider"><input type="range" id="donut-year" min="2000" max="2025" value="2025" aria-label="Năm"><output id="donut-out">2025</output></label>
+        </div>
+      </div>
+      <div class="fig" id="donut-fig"><svg></svg></div>
+      <div class="legend" id="donut-legend"></div>
+    </div>
+    <div class="notes reveal" id="donut-notes"></div>
+  </div>
+</section>
+
+<!-- 4 GROUPED COLUMNS -->
+<section class="band alt" id="so-sanh">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Biểu đồ 4 · Cột nhóm (Grouped column)</p>
+      <h2 class="h2">Đặt hai năm cạnh nhau.</h2>
+      <p class="lede">Góc nhìn <b>so sánh giá trị</b> giữa các nguồn ở hai thời điểm. Chọn năm A và năm B; chênh lệch hiện ngay dưới mỗi nhóm cột.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-top">
+        <div>
+          <span class="tag">Grouped column</span>
+          <p class="ctitle" id="cols-title">Sản lượng theo nguồn: 2015 so với 2025</p>
+          <p class="csub">Trục tung: TWh · Nhóm: nguồn điện · Cột xám: năm A, cột màu: năm B</p>
+        </div>
+        <div class="controls">
+          <div class="yp" id="cols-a" data-label="Năm A" data-value="2015"><i class="sw" style="background:var(--muted-mark)"></i></div>
+          <div class="yp" id="cols-b" data-label="Năm B" data-value="2025"><i class="sw" style="background:conic-gradient(var(--coal) 0 25%,var(--gas) 0 50%,var(--hydro) 0 75%,var(--solar) 0)"></i></div>
+        </div>
+      </div>
+      <div class="fig" id="cols-fig"></div>
+    </div>
+    <div class="notes reveal" id="cols-notes"></div>
+  </div>
+</section>
+
+<!-- 5 ASEAN RANK -->
+<section class="band" id="asean">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Biểu đồ 5 · Thanh ngang xếp hạng (Ranked bar)</p>
+      <h2 class="h2">Việt Nam đứng ở đâu trong ASEAN?</h2>
+      <p class="lede">Góc nhìn <b>xếp hạng</b> giữa 10 quốc gia. Đổi chỉ số, kéo năm, bấm Phát để xem thứ hạng thay đổi. Việt Nam tô xanh, các nước khác màu xám.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-top">
+        <div>
+          <span class="tag">Ranked bar</span>
+          <p class="ctitle" id="rank-title">Sản lượng điện các nước ASEAN, 2024</p>
+          <p class="csub" id="rank-sub">Đơn vị: TWh · Sắp xếp giảm dần</p>
+        </div>
+        <div class="controls">
+          <div class="seg" id="rank-metric" role="group" aria-label="Chỉ số">
+            <button type="button" data-v="gen" aria-pressed="true">Sản lượng</button>
+            <button type="button" data-v="pc" aria-pressed="false">kWh/người</button>
+            <button type="button" data-v="ren" aria-pressed="false">% tái tạo</button>
+            <button type="button" data-v="ci" aria-pressed="false">gCO₂/kWh</button>
+          </div>
+        </div>
+      </div>
+      <div class="controls" style="margin-bottom:18px">
+        <button class="btn primary" type="button" id="rank-play">▶ Phát</button>
+        <label class="slider"><input type="range" id="rank-year" min="2000" max="2024" value="2024" aria-label="Năm"><output id="rank-out">2024</output></label>
+      </div>
+      <div class="rank" id="rank"></div>
+    </div>
+    <div class="notes reveal" id="rank-notes"></div>
+  </div>
+</section>
+
+<!-- 6 SCATTER -->
+<section class="band alt" id="tuong-quan">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Biểu đồ 6 · Bong bóng (Bubble scatter)</p>
+      <h2 class="h2">Dùng nhiều điện hơn, nhưng sạch hơn hay bẩn hơn?</h2>
+      <p class="lede">Góc nhìn <b>tương quan hai biến</b>: điện bình quân đầu người (trục hoành, thang log) và cường độ carbon (trục tung). Kích thước bong bóng là dân số. Đường mờ phía sau là hành trình của Việt Nam từ năm 2000.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-top">
+        <div>
+          <span class="tag">Bubble scatter</span>
+          <p class="ctitle" id="sc-title">Điện bình quân và cường độ carbon, ASEAN 2024</p>
+          <p class="csub">Trục hoành: kWh/người (log) · Trục tung: gCO₂/kWh · Bong bóng: dân số</p>
+        </div>
+        <div class="controls" style="flex:1 1 320px;justify-content:flex-end">
+          <button class="btn primary" type="button" id="sc-play">▶ Phát</button>
+          <label class="slider"><input type="range" id="sc-year" min="2000" max="2024" value="2024" aria-label="Năm"><output id="sc-out">2024</output></label>
+        </div>
+      </div>
+      <div class="fig tall" id="sc-fig"><svg></svg></div>
+      <div class="legend">
+        <span class="chip static" style="--c:var(--s1)"><i style="border-radius:50%"></i>Việt Nam</span>
+        <span class="chip static" style="--c:var(--muted-mark)"><i style="border-radius:50%"></i>Nước ASEAN khác</span>
+      </div>
+    </div>
+    <div class="notes reveal" id="sc-notes"></div>
+  </div>
+</section>
+
+<!-- 7 HEATMAP -->
+<section class="band" id="nhiet">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Biểu đồ 7 · Bản đồ nhiệt (Heatmap)</p>
+      <h2 class="h2">Toàn bộ 26 năm × 6 nguồn trong một khung.</h2>
+      <p class="lede">Góc nhìn <b>mật độ và mẫu hình</b>. Mỗi ô là tỷ trọng của một nguồn trong một năm; màu càng đậm, tỷ trọng càng cao. Rê chuột vào ô để xem giá trị.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-top">
+        <div>
+          <span class="tag">Heatmap</span>
+          <p class="ctitle">Tỷ trọng từng nguồn trong sản lượng điện, 2000–2025</p>
+          <p class="csub">Đơn vị: % tổng sản lượng năm · Thang màu một sắc độ xanh</p>
+        </div>
+        <div class="controls"><div id="heat-scale"></div></div>
+      </div>
+      <div class="fig short" id="heat-fig"><svg></svg></div>
+    </div>
+    <div class="notes reveal" id="heat-notes"></div>
+  </div>
+</section>
+
+<!-- 8 MULTI-LINE CARBON -->
+<section class="band alt" id="carbon">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Biểu đồ 8 · Nhiều đường (Multi-line)</p>
+      <h2 class="h2">Cường độ carbon: thấp hơn ASEAN, ngang thế giới.</h2>
+      <p class="lede">Góc nhìn <b>so sánh xu hướng giữa các nhóm</b>. Lượng CO₂ phát thải cho mỗi kWh điện sản xuất. Bấm chú giải để ẩn hoặc hiện từng đường.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-top">
+        <div>
+          <span class="tag">Multi-line</span>
+          <p class="ctitle">Cường độ carbon của điện, 2000–2025</p>
+          <p class="csub">Trục tung: gCO₂/kWh · Trục hoành: năm</p>
+        </div>
+      </div>
+      <div class="fig" id="ci-fig"><svg></svg></div>
+      <div class="legend" id="ci-legend"></div>
+    </div>
+    <div class="notes reveal" id="ci-notes"></div>
+  </div>
+</section>
+
+<!-- GUIDE TABLE -->
+<section class="band" id="chon-bieu-do">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Tổng kết</p>
+      <h2 class="h2">Mục tiêu nào, biểu đồ nấy.</h2>
+      <p class="lede">Bảng so sánh nên chọn biểu đồ nào cho từng mục tiêu trình bày, theo yêu cầu cuối của prompt.</p>
+    </div>
+    <div class="card reveal">
+      <div class="scroll"><table class="guide-table">
+        <thead><tr><th>Mục tiêu trình bày</th><th>Nên dùng</th><th>Vì sao</th><th>Tránh</th></tr></thead>
+        <tbody>
+          <tr><td>Xu hướng theo thời gian</td><td>Line (biểu đồ 1, 8)</td><td>Độ dốc cho thấy tốc độ tăng giảm, đọc được nhiều năm liên tục.</td><td>Pie, vì không có trục thời gian.</td></tr>
+          <tr><td>Cơ cấu thay đổi theo năm</td><td>Stacked area (2), Heatmap (7)</td><td>Thấy cả tổng lẫn phần đóng góp; heatmap cho thấy mẫu hình trên toàn bộ lưới.</td><td>Nhiều donut đặt cạnh nhau.</td></tr>
+          <tr><td>Tỷ trọng một thời điểm</td><td>Donut (3)</td><td>Tổng 100%, chỉ 6 nhóm nên đọc nhanh.</td><td>Pie khi quá 6 nhóm hoặc không cộng thành 100%.</td></tr>
+          <tr><td>So sánh giá trị giữa nhóm</td><td>Grouped column (4)</td><td>Chiều cao cột so sánh chính xác hơn góc hay diện tích.</td><td>Hiệu ứng 3D làm sai tỷ lệ.</td></tr>
+          <tr><td>Xếp hạng nhiều đối tượng</td><td>Ranked bar ngang (5)</td><td>Nhãn tên dài đọc được, thứ tự hiển thị rõ ràng.</td><td>Cột đứng với nhãn xoay nghiêng.</td></tr>
+          <tr><td>Tương quan hai biến</td><td>Scatter / Bubble (6)</td><td>Mỗi điểm là một đối tượng; thêm kích thước làm biến thứ ba.</td><td>Hai trục tung trên một biểu đồ.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="band alt" id="phuong-phap">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Phương pháp</p>
+      <h2 class="h2">Dữ liệu thật, prompt rõ ràng, không bịa số.</h2>
+      <p class="lede">Trang này là bài thực hành "Tạo bảng thống kê, biểu đồ tự động" (Bài tập 5). Prompt bên dưới dùng cấu trúc 7 phần: vai trò, nhiệm vụ, bối cảnh, ràng buộc, định dạng, giọng văn, ví dụ.</p>
+    </div>
+    <div class="grid2">
+      <div class="reveal">
+        <div class="controls" style="margin-bottom:12px"><button class="btn" type="button" id="copy-prompt">Sao chép prompt</button><button class="btn" type="button" id="expand-prompt" aria-expanded="false">Xem toàn bộ</button></div>
+        <pre class="prompt" id="prompt" tabindex="0" data-lenis-prevent>1. Vai trò (Role): Bạn là chuyên gia phân tích và trực quan hóa dữ liệu (Data Visualization Specialist), thành thạo việc lựa chọn và thiết kế biểu đồ trực quan, chính xác và thẩm mỹ.
+
+2. Nhiệm vụ (Task): Từ file vietnam_electricity_2000_2025.csv và asean_electricity_2000_2025.csv đính kèm, hãy vẽ nhiều dạng biểu đồ: cột (grouped column, ranked bar), tròn (donut), đường (line, multi-line), và đề xuất thêm stacked area, bubble scatter, heatmap để thể hiện dữ liệu dưới nhiều góc nhìn (so sánh giá trị, cơ cấu tỷ trọng, xu hướng, tương quan). Với mỗi biểu đồ, nêu mục đích và nhận xét chính.
+
+3. Bối cảnh (Context): Dữ liệu lĩnh vực năng lượng, dùng cho một trang web trình bày tĩnh. Người xem là người đọc phổ thông, cần nhìn là hiểu ngay thông điệp chính.
+
+4. Ràng buộc (Constraint):
+- Trung thực tuyệt đối với dữ liệu gốc, không bịa số, không bỏ điểm dữ liệu. Dữ liệu thiếu hoặc sơ bộ ghi [cần xác nhận].
+- Mọi kết luận dựa trên số liệu hiển thị, không cảm tính.
+- Mỗi biểu đồ có tiêu đề, nhãn trục kèm đơn vị, chú giải và nhãn số liệu ở điểm quan trọng.
+- Không chồng chữ, không 3D, bảng màu thân thiện với người mù màu.
+- Không vẽ biểu đồ tròn nếu quá 6 nhóm hoặc không cộng thành 100%.
+
+5. Định dạng (Format): File HTML tĩnh tương tác (HTML/CSS/JS, SVG, Motion và Lenis cho hiệu ứng). Mỗi biểu đồ gồm: loại biểu đồ và góc nhìn, biểu đồ, 2–3 nhận xét kèm số liệu. Cuối cùng là bảng so sánh nên chọn biểu đồ nào cho từng mục tiêu.
+
+6. Giọng văn (Tone): Chuyên nghiệp, khách quan, súc tích, định hướng dữ liệu.
+
+7. Ví dụ (Example): "Biểu đồ đường: xu hướng tổng sản lượng 2000–2025. Nhận xét: tăng từ 26,56 TWh lên 309,99 TWh."</pre>
+      </div>
+      <div class="reveal" style="display:grid;gap:24px;align-content:start">
+        <div class="card">
+          <p class="ctitle" style="margin-bottom:12px">Nguồn dữ liệu</p>
+          <ul class="list">
+            <li><a href="https://github.com/owid/energy-data">Our World in Data, Energy dataset</a> (file <code>owid-energy-data.csv</code>, tải ngày 10/12/2026).</li>
+            <li>Số liệu điện theo nguồn do OWID tổng hợp từ <a href="https://ember-energy.org/data/">Ember</a> và <a href="https://www.energyinst.org/statistical-review">Energy Institute Statistical Review of World Energy</a>.</li>
+            <li>Giấy phép CC BY 4.0. Cần ghi nguồn khi sử dụng lại.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="ctitle" style="margin-bottom:12px">Xử lý và lưu ý</p>
+          <ul class="list">
+            <li>"Khác" = dầu + sinh khối + tái tạo khác, để donut giữ đúng 6 nhóm.</li>
+            <li>Nhu cầu điện = sản lượng + nhập khẩu ròng.</li>
+            <li>Số liệu 2025 là số sơ bộ [cần xác nhận]. Indonesia, Myanmar, Lào, Brunei chưa có 2025 nên phần ASEAN dừng ở 2024.</li>
+            <li>Bảng màu 6 nguồn đã được kiểm tra độ tách màu cho người mù màu ở cả nền sáng và tối.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Dữ liệu: Our World in Data (CC BY 4.0), từ Ember và Energy Institute. Trang tĩnh HTML/CSS/JS, hiệu ứng bằng Motion và Lenis.</p>
+    <p>Bài thực hành 2: Ứng dụng AI xử lý văn bản, Bài tập 5.</p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script src="js/vendor/motion.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
